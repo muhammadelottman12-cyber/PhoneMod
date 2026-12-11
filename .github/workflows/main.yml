@@ -9,7 +9,13 @@ jobs:
         with: {distribution: temurin, java-version: 21}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: current}
-      - run: python3 backend/test_server.py
-      - run: gradle -p mod build
+      - name: Unzip
+        run: unzip -o *.zip
+      - name: Check it is the 1.21.11 version
+        run: grep "1.21.11" minephone/mod/build.gradle
+      - name: Test backend
+        run: python3 minephone/backend/test_server.py
+      - name: Build mod
+        run: gradle -p minephone/mod build
       - uses: actions/upload-artifact@v4
-        with: {name: minephone-jar, path: mod/build/libs/*.jar}
+        with: {name: minephone-jar, path: minephone/mod/build/libs/*.jar}
